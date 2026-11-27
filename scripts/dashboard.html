@@ -9,77 +9,77 @@
 </head>
 <body>
 <aside class="sidebar">
-  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M9 10h18v5H9zm0 11h18v5H9z" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M22 12.5h2m-2 11h2" stroke="#fff" stroke-width="1.7"/></svg><div><strong>ModelDock</strong><small>LOCAL INFERENCE</small></div></div>
-  <div class="nav-label">WORKSPACE</div>
-  <nav aria-label="Workspace">
-    <button class="nav active" data-page="overview" aria-current="page">Overview</button>
-    <button class="nav" data-page="models">Models</button>
-    <button class="nav" data-page="playground">Playground</button>
-    <button class="nav" data-page="access">API &amp; Access</button>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M9 10h18v5H9zm0 11h18v5H9z" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M22 12.5h2m-2 11h2" stroke="#fff" stroke-width="1.7"/></svg><div><strong>ModelDock</strong><small data-i18n>LOCAL INFERENCE</small></div></div>
+  <div class="nav-label" data-i18n>WORKSPACE</div>
+  <nav data-i18n-aria aria-label="Workspace">
+    <button class="nav active" data-page="overview" aria-current="page" data-i18n>Overview</button>
+    <button class="nav" data-page="models" data-i18n>Models</button>
+    <button class="nav" data-page="playground" data-i18n>Playground</button>
+    <button class="nav" data-page="access" data-i18n>API &amp; Access</button>
   </nav>
-  <div class="sidebar-bottom"><span id="connection" class="dot"></span><span id="connection-text">Not connected</span><small>127.0.0.1 · Local only</small></div>
+  <div class="sidebar-bottom"><span id="connection" class="dot"></span><span id="connection-text" data-i18n>Not connected</span><small data-i18n>127.0.0.1 · Local only</small></div>
 </aside>
 <main>
-  <header><span>Workspace <span class="muted">/</span> <span id="breadcrumb">Overview</span></span><button id="connect-link" class="secondary">Connect</button></header>
+  <header><span><span data-i18n>Workspace</span> <span class="muted">/</span> <span id="breadcrumb" data-i18n>Overview</span></span><div class="header-actions"><select id="language" data-i18n-aria aria-label="Language"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select><button id="connect-link" class="secondary" data-i18n>Connect</button></div></header>
   <div class="content">
     <div id="notice" role="status" aria-live="polite" hidden></div>
     <section id="overview">
-      <div class="heading"><div><p class="eyebrow">INFERENCE ENGINE</p><h1>Overview</h1><p class="muted">Monitor local compute, serving state and model availability.</p></div><button class="primary" data-go="models">Manage models</button></div>
+      <div class="heading"><div><p class="eyebrow" data-i18n>INFERENCE ENGINE</p><h1 data-i18n>Overview</h1><p class="muted" data-i18n>Monitor local compute, serving state and model availability.</p></div><button class="primary" data-go="models" data-i18n>Manage models</button></div>
       <div class="metrics">
-        <article><span>GPU memory</span><strong id="vram">—</strong><progress id="vram-bar" max="100" value="0"></progress><small id="gpu-name">Connect to view GPU</small></article>
-        <article><span>Loaded models</span><strong id="loaded">—</strong><small id="registered">Active catalog</small></article>
-        <article><span>Request queue</span><strong id="queue">—</strong><small id="queue-info">Waiting requests</small></article>
-        <article><span>Available RAM</span><strong id="ram">—</strong><small id="mode">Serving mode</small></article>
+        <article><span data-i18n>GPU memory</span><strong id="vram">—</strong><progress id="vram-bar" max="100" value="0"></progress><small id="gpu-name" data-i18n>Connect to view GPU</small></article>
+        <article><span data-i18n>Loaded models</span><strong id="loaded">—</strong><small id="registered" data-i18n>Active catalog</small></article>
+        <article><span data-i18n>Request queue</span><strong id="queue">—</strong><small id="queue-info" data-i18n>Waiting requests</small></article>
+        <article><span data-i18n>Available RAM</span><strong id="ram">—</strong><small id="mode" data-i18n>Serving mode</small></article>
       </div>
-      <div class="section-head"><h2>Serving models</h2><button class="secondary" id="refresh-overview">Refresh</button></div>
-      <div id="overview-models" class="table-box"><p class="empty">Connect using your management API key to see live model status.</p></div>
-      <div class="footnote">GPU memory includes other processes. Models load on demand unless explicitly loaded.</div>
+      <div class="section-head"><h2 data-i18n>Serving models</h2><button class="secondary" id="refresh-overview" data-i18n>Refresh</button></div>
+      <div id="overview-models" class="table-box"><p class="empty" data-i18n>Connect using your management API key to see live model status.</p></div>
+      <div class="footnote" data-i18n>GPU memory includes other processes. Models load on demand unless explicitly loaded.</div>
     </section>
     <section id="models" hidden>
-      <div class="heading"><div><p class="eyebrow">MODEL CATALOG</p><h1>Models</h1><p class="muted">Register checkpoints and control their serving lifecycle.</p></div><button class="primary" id="open-add">+ Add model</button></div>
-      <div id="pending" class="pending" hidden><span id="pending-text"></span><button class="secondary" id="apply-catalog">Apply changes</button></div>
-      <div class="section-head"><h2>Registered models</h2><button class="secondary" id="refresh-models">Refresh</button></div>
-      <div id="model-table" class="table-box"><p class="empty">Connect using your management API key.</p></div>
-      <div class="footnote">Removing a registration never deletes checkpoint files. Apply changes without restarting the engine; unchanged workers stay loaded.</div>
+      <div class="heading"><div><p class="eyebrow" data-i18n>MODEL CATALOG</p><h1 data-i18n>Models</h1><p class="muted" data-i18n>Register checkpoints and control their serving lifecycle.</p></div><button class="primary" id="open-add" data-i18n>+ Add model</button></div>
+      <div id="pending" class="pending" hidden><span id="pending-text"></span><button class="secondary" id="apply-catalog" data-i18n>Apply changes</button></div>
+      <div class="section-head"><h2 data-i18n>Registered models</h2><button class="secondary" id="refresh-models" data-i18n>Refresh</button></div>
+      <div id="model-table" class="table-box"><p class="empty" data-i18n>Connect using your management API key.</p></div>
+      <div class="footnote" data-i18n>Removing a registration never deletes checkpoint files. Apply changes without restarting the engine; unchanged workers stay loaded.</div>
     </section>
     <section id="playground" hidden>
-      <div class="heading"><div><p class="eyebrow">INFERENCE TEST</p><h1>Playground</h1><p class="muted">Send a single request directly to a model. No agents or conversation history.</p></div></div>
+      <div class="heading"><div><p class="eyebrow" data-i18n>INFERENCE TEST</p><h1 data-i18n>Playground</h1><p class="muted" data-i18n>Send a single request directly to a model. No agents or conversation history.</p></div></div>
       <form id="test-form" class="panel">
-        <label>Model<select id="test-model" required><option value="">Connect to list models</option></select></label>
-        <label>Task<select id="test-task"></select></label>
-        <label id="text-label">Input<textarea id="test-input" rows="5" placeholder="Enter a prompt or speech text"></textarea></label>
-        <label id="file-label" hidden>Input file<input id="test-file" type="file"></label>
-        <label id="voice-label" hidden>Voice preset<select id="test-voice"><option value="">Default voice</option></select></label>
-        <button class="primary" id="run-test" type="submit">Run inference</button>
+        <label><span data-i18n>Model</span><select id="test-model" required><option value="" data-i18n>Connect to list models</option></select></label>
+        <label><span data-i18n>Task</span><select id="test-task"></select></label>
+        <label id="text-label"><span data-i18n>Input</span><textarea id="test-input" rows="5" data-i18n-placeholder placeholder="Enter a prompt or speech text"></textarea></label>
+        <label id="file-label" hidden><span data-i18n>Input file</span><input id="test-file" type="file"></label>
+        <label id="voice-label" hidden><span data-i18n>Voice preset</span><select id="test-voice"><option value="" data-i18n>Default voice</option></select></label>
+        <button class="primary" id="run-test" type="submit" data-i18n>Run inference</button>
       </form>
-      <article class="panel result"><h2>Response</h2><pre id="test-output">No request yet.</pre><audio id="test-audio" controls hidden></audio></article>
+      <article class="panel result"><h2 data-i18n>Response</h2><pre id="test-output">No request yet.</pre><audio id="test-audio" controls hidden></audio></article>
     </section>
     <section id="access" hidden>
-      <div class="heading"><div><p class="eyebrow">CONNECTION</p><h1>API &amp; Access</h1><p class="muted">Separate keys for inference and catalog administration.</p></div></div>
+      <div class="heading"><div><p class="eyebrow" data-i18n>CONNECTION</p><h1 data-i18n>API &amp; Access</h1><p class="muted" data-i18n>Separate keys for inference and catalog administration.</p></div></div>
       <form id="access-form" class="panel">
-        <label>Management API key<input type="password" id="management-key" autocomplete="off" spellcheck="false"></label>
-        <label>Inference API key (optional for management)<input type="password" id="inference-key" autocomplete="off" spellcheck="false"></label>
-        <div class="actions"><button class="primary" type="submit">Connect</button><button type="button" id="disconnect" class="secondary">Disconnect</button></div>
-        <p class="muted">Keys stay in this page's memory only. Reloading clears them. The upstream admin key is not used.</p>
+        <label><span data-i18n>Management API key</span><input type="password" id="management-key" autocomplete="off" spellcheck="false"></label>
+        <label><span data-i18n>Inference API key (optional for management)</span><input type="password" id="inference-key" autocomplete="off" spellcheck="false"></label>
+        <div class="actions"><button class="primary" type="submit" data-i18n>Connect</button><button type="button" id="disconnect" class="secondary" data-i18n>Disconnect</button></div>
+        <p class="muted" data-i18n>Keys stay in this page's memory only. Reloading clears them. The upstream admin key is not used.</p>
       </form>
-      <article class="panel"><h2>External clients</h2><p>OpenAI-compatible base URL</p><code>http://127.0.0.1:8080/v1</code><p>Use <code>Authorization: Bearer &lt;inference key&gt;</code> for model requests. In PowerShell from the project root:</p><pre>. .\scripts\use-env.ps1
-. .\scripts\use-management-env.ps1</pre><p>To copy a key locally without displaying it:</p><pre>$env:MODELDOCK_MANAGEMENT_KEY | Set-Clipboard
-$env:MODELDOCK_API_KEY | Set-Clipboard</pre><p class="muted">Paste into the corresponding field. Clear the clipboard after use.</p></article>
+      <article class="panel"><h2 data-i18n>External clients</h2><p data-i18n>OpenAI-compatible base URL</p><code>http://127.0.0.1:8080/v1</code><p><span data-i18n>Use the following authorization header for model requests:</span> <code>Authorization: Bearer &lt;inference key&gt;</code></p><p data-i18n>In PowerShell from the project root:</p><pre>. .\scripts\use-env.ps1
+. .\scripts\use-management-env.ps1</pre><p data-i18n>To copy a key locally without displaying it:</p><pre>$env:MODELDOCK_MANAGEMENT_KEY | Set-Clipboard
+$env:MODELDOCK_API_KEY | Set-Clipboard</pre><p class="muted" data-i18n>Paste into the corresponding field. Clear the clipboard after use.</p></article>
     </section>
   </div>
 </main>
 <dialog id="add-dialog">
   <form id="add-form">
-    <div class="section-head"><h2>Register model</h2><button type="button" class="secondary" id="close-add" aria-label="Close">Close</button></div>
-    <p class="muted">Register an existing local checkpoint. Paths are relative to the models directory.</p>
-    <label>Model ID<input name="name" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}" placeholder="my-model"></label>
-    <label>Backend<select name="backend" id="backend"><option value="llama.cpp">llama.cpp — language / vision</option><option value="omnivoice-cpp">OmniVoice.cpp — speech synthesis</option><option value="whisper">whisper.cpp — transcription</option></select></label>
-    <label>Checkpoint<input name="model" required placeholder="llm/my-model.gguf"></label>
-    <label id="draft-label">MTP draft checkpoint (optional)<input name="draft_model" placeholder="llm/draft.gguf"></label>
-    <label id="vision-label">Vision projector (optional)<input name="mmproj" placeholder="vlm/mmproj.gguf"></label>
-    <label id="tokenizer-label" hidden>Tokenizer filename<input name="tokenizer" placeholder="omnivoice-tokenizer.gguf"></label>
+    <div class="section-head"><h2 data-i18n>Register model</h2><button type="button" class="secondary" id="close-add" data-i18n-aria aria-label="Close" data-i18n>Close</button></div>
+    <p class="muted" data-i18n>Register an existing local checkpoint. Paths are relative to the models directory.</p>
+    <label><span data-i18n>Model ID</span><input name="name" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}" placeholder="my-model"></label>
+    <label><span data-i18n>Backend</span><select name="backend" id="backend"><option value="llama.cpp" data-i18n>llama.cpp — language / vision</option><option value="omnivoice-cpp" data-i18n>OmniVoice.cpp — speech synthesis</option><option value="whisper" data-i18n>whisper.cpp — transcription</option></select></label>
+    <label><span data-i18n>Checkpoint</span><input name="model" required placeholder="llm/my-model.gguf"></label>
+    <label id="draft-label"><span data-i18n>MTP draft checkpoint (optional)</span><input name="draft_model" placeholder="llm/draft.gguf"></label>
+    <label id="vision-label"><span data-i18n>Vision projector (optional)</span><input name="mmproj" placeholder="vlm/mmproj.gguf"></label>
+    <label id="tokenizer-label" hidden><span data-i18n>Tokenizer filename</span><input name="tokenizer" placeholder="omnivoice-tokenizer.gguf"></label>
     <p id="add-error" role="alert" class="error"></p>
-    <button class="primary" type="submit">Register model</button>
+    <button class="primary" type="submit" data-i18n>Register model</button>
   </form>
 </dialog>
 </body>

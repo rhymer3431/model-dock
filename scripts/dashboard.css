@@ -1,6 +1,7 @@
 /* ModelDock's intentionally quiet, high-contrast local console. */
 :root { color-scheme: light; --ink:#18181b; --muted:#62666e; --line:#e4e5e8; --soft:#f7f7f8; --white:#fff; --ok:#187349; --warn:#855413; --error:#b42318; font:15px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--white); }
 * { box-sizing:border-box; }
+:root:lang(ko) { font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
 [hidden] { display:none!important; }
 body { margin:0; display:grid; grid-template-columns:232px minmax(0,1fr); min-height:100vh; }
 .sidebar { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; background:#fafafa; border-right:1px solid var(--line); padding:24px 16px; }
@@ -23,6 +24,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .dot.online { background:var(--ok); }
 main { min-width:0; }
 header { display:flex; justify-content:space-between; align-items:center; gap:12px; height:68px; border-bottom:1px solid var(--line); padding:0 32px; font-size:13px; }
+.header-actions { display:flex; align-items:center; gap:8px; flex:none; }
+.header-actions select { width:auto; min-height:40px; padding:8px 30px 8px 12px; font-size:13px; }
+.header-actions button { white-space:nowrap; }
+:root:lang(ko) .brand small,:root:lang(ko) .nav-label,:root:lang(ko) .eyebrow { letter-spacing:.2px; }
 .content { max-width:1340px; margin:auto; padding:36px 32px 64px; }
 .heading { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:28px; }
 h1 { font-size:34px; line-height:1.15; letter-spacing:-1.2px; margin:5px 0 8px; font-weight:650; }

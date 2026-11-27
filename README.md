@@ -74,6 +74,12 @@ single-request tests. It does not store keys in localStorage or use the upstream
 admin token. No chat history, agent builder, skill editor, or project workspace
 is included. Function calling remains part of model inference for external clients.
 
+The console supports Korean and English. Use the language selector in the
+upper-right corner to switch instantly. The first visit follows the browser's
+language (Korean for ko, English otherwise); only the language preference is
+saved locally. Model IDs, API payloads, paths and generated responses remain
+unchanged.
+
 ## Runtime architecture and scheduling
 
 ```text
