@@ -39,6 +39,14 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             shared.build_model_config({"name":"x","backend":"shell","model":"local.gguf"})
 
+    def test_llama_accepts_mtp_and_vision_together(self):
+        config = shared.build_model_config({"name":"vlm-mtp","backend":"llama.cpp",
+            "model":"base.gguf","draft_model":"mtp.gguf","mmproj":"vision.gguf"})
+        self.assertEqual(config["known_usecases"],["chat","vision"])
+        self.assertEqual(config["known_input_modalities"],["text","image"])
+        self.assertEqual(config["draft_model"],"mtp.gguf")
+        self.assertEqual(config["mmproj"],"vision.gguf")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,7 +13,7 @@ adapter in `backends/server.py` is not started.
 
 | Model ID | Capability | Engine |
 | --- | --- | --- |
-| qwen3.8 | Text chat | llama.cpp, IQ3_M + MTP |
+| qwen3.8 | Text chat, image analysis, OCR | llama.cpp, IQ3_M + MTP + FP16 projector |
 | omnivoice | TTS, voice cloning | omnivoice.cpp, CUDA |
 | qwen3-vl-2b | Image analysis, OCR, text chat | llama.cpp, Q4_K_M + Q8_0 projector |
 | whisper-small | Multilingual STT | whisper.cpp CPU, Small Q5_1 |
@@ -35,6 +35,14 @@ executables must be in the paths specified in `configs/models` and
 . .\scripts\use-env.ps1
 .\scripts\status.ps1
 ```
+
+Setup installs the pinned Qwen3.8 FP16 vision projector (about 928 MB).
+For existing installations, run
+`runtime\venv\Scripts\python.exe scripts\install-extra-models.py --qwen38-vision-only`
+before starting or applying the updated model configuration. The existing text
+and MTP GGUF files are reused. The installed llama.cpp build must support MTP
+with multimodal input (verified with b10435 / 9e40df63b). Older builds may require
+an upgrade or a text-only / vision-only configuration.
 
 Install optional models with pinned SHA-256 verified downloads (about 1.75 GB):
 
@@ -127,3 +135,4 @@ The public API exposes only aliases and metadata, not the reference file path.
 
 The live test requires a PNG and a Korean WAV fixture at the supplied paths.
 It performs real inference and can temporarily switch the active model.
+Use `--vision-model qwen3.8` to exercise the 27B model's image and OCR paths.

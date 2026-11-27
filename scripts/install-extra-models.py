@@ -1,4 +1,5 @@
-"""Install verified, pinned optional VLM and STT assets into the local model store."""
+"""Install verified, pinned vision projector, optional VLM and STT assets."""
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import hashlib
@@ -11,6 +12,11 @@ from shared import ROOT, RUN
 HF = "https://huggingface.co/"
 QWEN = HF + "Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/"
 WHISPER = HF + "ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/"
+QWEN38_PROJECTOR = (
+    ROOT/"models/llm/qwen3.8/mmproj-F16.gguf",
+    HF+"DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF/resolve/c5d70cf08a2b0e4671e17cf2cc0ce3d822eae83a/mmproj-F16.gguf",
+    "82e620db8cb83267e9775e5aad3e8d8aa5af7ace825e94c52d3d730eb35af88a",
+)
 FILES = [
     (ROOT/"models/vlm/Qwen3VL-2B-Instruct-Q4_K_M.gguf",QWEN+"Qwen3VL-2B-Instruct-Q4_K_M.gguf","089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"),
     (ROOT/"models/vlm/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",QWEN+"mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf","f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"),
@@ -63,6 +69,12 @@ def extract_whisper():
 
 
 if __name__ == "__main__":
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(download,FILES))
-    extract_whisper()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--qwen38-vision-only",action="store_true",help="Install the verified Qwen3.8 projector only")
+    args = parser.parse_args()
+    if args.qwen38_vision_only:
+        download(QWEN38_PROJECTOR)
+    else:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(download,FILES))
+        extract_whisper()

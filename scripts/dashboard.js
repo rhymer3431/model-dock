@@ -112,7 +112,6 @@ const ko = {
   "Connect with your management API key first.": "먼저 관리 API 키로 연결하세요.",
   "Connect with your inference API key first.": "먼저 추론 API 키로 연결하세요.",
   "Connected to ModelDock.": "ModelDock에 연결되었습니다.",
-  "Choose either MTP or a vision projector.": "MTP와 비전 프로젝터 중 하나만 선택하세요.",
   "Model registered. Apply changes when inference is idle.": "모델을 등록했습니다. 추론 작업이 없을 때 변경 사항을 적용하세요.",
   "Apply catalog changes? Removed or modified models will unload; unchanged models stay loaded.": "모델 목록 변경 사항을 적용할까요? 삭제하거나 수정한 모델은 언로드되며, 변경되지 않은 모델은 로드 상태를 유지합니다.",
   "Applying model catalog…": "모델 목록 적용 중…",
@@ -365,7 +364,6 @@ $('add-form').onsubmit=async e=>{
   e.preventDefault();if(busy)return;
   const fields=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]).filter(([k,v])=>v));
   showAddError('');
-  if(fields.draft_model&&fields.mmproj){showAddError('Choose either MTP or a vision projector.');return;}
   const button=e.target.querySelector('[type=submit]');button.disabled=true;busy=true;
   try{
     await api('/v1/manage/register','management',fields);

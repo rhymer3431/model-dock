@@ -53,6 +53,12 @@ async function until(fn, timeout = 12000) {
     await evaluate('document.getElementById("open-add").click();true');
     if(!await evaluate('document.querySelector("#add-dialog h2").textContent==="모델 등록"'))throw new Error('Korean registration dialog mismatch');
     await evaluate('document.getElementById("close-add").click();document.querySelector("[data-page=playground]").click();document.getElementById("test-input").value="Keep my prompt unchanged";output("Keep my result unchanged",true,"0.12");true');
+    if(check.models.includes('qwen3.8')){
+      const hasVision=await evaluate('document.getElementById("test-model").value="qwen3.8";updateTask();[...document.getElementById("test-task").options].some(o=>o.value==="vision")');
+      if(!hasVision)throw new Error('Qwen3.8 image analysis task unavailable');
+      await evaluate('document.getElementById("test-task").value="vision";taskFields();true');
+      if(!await evaluate('!document.getElementById("file-label").hidden'))throw new Error('Qwen3.8 image file input unavailable');
+    }
     const modelAndTask=await evaluate('[document.getElementById("test-model").value,document.getElementById("test-task").value]');
     await switchLanguage('en');
     if(!await evaluate('document.getElementById("test-input").value==="Keep my prompt unchanged" && document.getElementById("test-output").textContent==="Keep my result unchanged\\n\\n0.12 s elapsed"'))throw new Error('English switch changed request or response');

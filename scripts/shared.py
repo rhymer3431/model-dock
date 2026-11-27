@@ -128,8 +128,8 @@ def build_model_config(body):
     name, backend, model = body["name"],body["backend"],body["model"]
     config = {"name":name,"backend":backend,"parameters":{"model":model}}
     if backend in {"cloud-proxy","llama.cpp"}:
-        if "tokenizer" in body or ("draft_model" in body and "mmproj" in body):
-            raise ValueError("Unexpected or mutually exclusive model options")
+        if "tokenizer" in body:
+            raise ValueError("Unexpected model options")
         config["known_usecases"] = ["chat"]
         if backend == "cloud-proxy":
             config["proxy"] = {"provider":"openai","mode":"passthrough",

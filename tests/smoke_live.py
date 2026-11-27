@@ -16,6 +16,7 @@ from shared import keys, PUBLIC
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--image",type=Path)
+    p.add_argument("--vision-model",default="qwen3-vl-2b")
     p.add_argument("--audio",type=Path)
     p.add_argument("--llm",action="store_true")
     p.add_argument("--tts",action="store_true")
@@ -44,8 +45,8 @@ def main():
     assert s.get(PUBLIC+"/v1/manage/status",timeout=10).status_code==401
     if args.image:
         url = "data:image/png;base64,"+base64.b64encode(args.image.read_bytes()).decode()
-        call("vision","POST","/v1/chat/completions",json={"model":"qwen3-vl-2b","messages":[{"role":"user","content":[{"type":"text","text":"Read the text in this image."},{"type":"image_url","image_url":{"url":url}}]}],"max_tokens":64,"temperature":0})
-        call("ocr","POST","/v1/ocr",json={"model":"qwen3-vl-2b","image":url})
+        call("vision","POST","/v1/chat/completions",json={"model":args.vision_model,"messages":[{"role":"user","content":[{"type":"text","text":"Read the text in this image."},{"type":"image_url","image_url":{"url":url}}]}],"max_tokens":64,"temperature":0})
+        call("ocr","POST","/v1/ocr",json={"model":args.vision_model,"image":url})
     if args.audio:
         with args.audio.open("rb") as audio:
             call("stt","POST","/v1/audio/transcriptions",data={"model":"whisper-small","language":"ko"},files={"file":(args.audio.name,audio,"audio/wav")})

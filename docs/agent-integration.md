@@ -38,7 +38,7 @@ headers = {"Authorization": "Bearer " + os.environ["MODELDOCK_API_KEY"]}
 image = "data:image/png;base64," + base64.b64encode(Path("image.png").read_bytes()).decode()
 
 r = requests.post(base + "/chat/completions", headers=headers, json={
-    "model": "qwen3-vl-2b",
+    "model": "qwen3.8",
     "messages": [{"role":"user","content":[
         {"type":"text","text":"Describe the image."},
         {"type":"image_url","image_url":{"url":image}}
@@ -49,7 +49,7 @@ r.raise_for_status()
 print(r.json()["choices"][0]["message"]["content"])
 
 r = requests.post(base + "/ocr", headers=headers,
-                  json={"model":"qwen3-vl-2b","image":image}, timeout=600)
+                  json={"model":"qwen3.8","image":image}, timeout=600)
 r.raise_for_status()
 print(r.json()["text"])
 
@@ -64,6 +64,8 @@ with open("speech.wav", "rb") as audio:
 VLM 입력은 PNG/JPEG base64 data URL만 받는다. 이미지당 최대 8 MiB,
 요청당 최대 4장 및 전체 JSON 16 MiB 제한이 적용된다. 외부 URL이나
 로컬 파일 경로를 모델에 넘기지 않는다. 영상은 프레임을 추출해 전달한다.
+qwen3.8은 기존 MTP 드래프트와 호환 FP16 mmproj를 함께 로드한다.
+경량 모델이 필요하면 qwen3-vl-2b를 사용할 수 있다.
 STT는 25 MiB 이하의 음성 파일을 받으며 FFmpeg로 16 kHz 모노 WAV를 만든다.
 화자 분리 및 단어 단위 타임스탬프는 지원하지 않는다.
 
@@ -81,7 +83,7 @@ Invoke-RestMethod "$base/unload" -Headers $headers -Method Post -ContentType 'ap
 ```
 
 `POST /v1/manage/register`는 기존 로컬 체크포인트를 등록할 수 있다.
-입력 필드: name, backend, model, 선택적으로 draft_model 또는 mmproj,
+입력 필드: name, backend, model, 선택적으로 draft_model 및 mmproj,
 OmniVoice의 경우 tokenizer. 모델 경로는 models 폴더 기준이다.
 예를 들어 별도 VLM을 등록하려면:
 

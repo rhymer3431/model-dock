@@ -31,7 +31,7 @@ class Llama:
                 "--host", "127.0.0.1", "--port", str(port), *cfg["args"]]
         if projector:
             args.extend(["--mmproj", str(projector)])
-        if draft and cfg["draft_tokens"] and not projector:
+        if draft and cfg["draft_tokens"]:
             args.extend(["--spec-type", "draft-mtp", "-md", str(draft),
                          "--spec-draft-n-max", str(cfg["draft_tokens"]),
                          "--spec-draft-p-min", str(cfg["p_min"])])
