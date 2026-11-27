@@ -1,0 +1,7 @@
+name: qwen3-vl-2b
+backend: llama.cpp
+known_usecases: [chat, vision]
+known_input_modalities: [text, image]
+parameters:
+  model: vlm/Qwen3VL-2B-Instruct-Q4_K_M.gguf
+mmproj: vlm/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf

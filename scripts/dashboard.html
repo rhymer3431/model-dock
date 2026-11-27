@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelDock · Local inference console</title>
+<link rel="stylesheet" href="/dashboard.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M9 10h18v5H9zm0 11h18v5H9z" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M22 12.5h2m-2 11h2" stroke="#fff" stroke-width="1.7"/></svg><div><strong>ModelDock</strong><small>LOCAL INFERENCE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace">
+    <button class="nav active" data-page="overview" aria-current="page">Overview</button>
+    <button class="nav" data-page="models">Models</button>
+    <button class="nav" data-page="playground">Playground</button>
+    <button class="nav" data-page="access">API &amp; Access</button>
+  </nav>
+  <div class="sidebar-bottom"><span id="connection" class="dot"></span><span id="connection-text">Not connected</span><small>127.0.0.1 · Local only</small></div>
+</aside>
+<main>
+  <header><span>Workspace <span class="muted">/</span> <span id="breadcrumb">Overview</span></span><button id="connect-link" class="secondary">Connect</button></header>
+  <div class="content">
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="overview">
+      <div class="heading"><div><p class="eyebrow">INFERENCE ENGINE</p><h1>Overview</h1><p class="muted">Monitor local compute, serving state and model availability.</p></div><button class="primary" data-go="models">Manage models</button></div>
+      <div class="metrics">
+        <article><span>GPU memory</span><strong id="vram">—</strong><progress id="vram-bar" max="100" value="0"></progress><small id="gpu-name">Connect to view GPU</small></article>
+        <article><span>Loaded models</span><strong id="loaded">—</strong><small id="registered">Active catalog</small></article>
+        <article><span>Request queue</span><strong id="queue">—</strong><small id="queue-info">Waiting requests</small></article>
+        <article><span>Available RAM</span><strong id="ram">—</strong><small id="mode">Serving mode</small></article>
+      </div>
+      <div class="section-head"><h2>Serving models</h2><button class="secondary" id="refresh-overview">Refresh</button></div>
+      <div id="overview-models" class="table-box"><p class="empty">Connect using your management API key to see live model status.</p></div>
+      <div class="footnote">GPU memory includes other processes. Models load on demand unless explicitly loaded.</div>
+    </section>
+    <section id="models" hidden>
+      <div class="heading"><div><p class="eyebrow">MODEL CATALOG</p><h1>Models</h1><p class="muted">Register checkpoints and control their serving lifecycle.</p></div><button class="primary" id="open-add">+ Add model</button></div>
+      <div id="pending" class="pending" hidden><span id="pending-text"></span><button class="secondary" id="apply-catalog">Apply changes</button></div>
+      <div class="section-head"><h2>Registered models</h2><button class="secondary" id="refresh-models">Refresh</button></div>
+      <div id="model-table" class="table-box"><p class="empty">Connect using your management API key.</p></div>
+      <div class="footnote">Removing a registration never deletes checkpoint files. Apply changes without restarting the engine; unchanged workers stay loaded.</div>
+    </section>
+    <section id="playground" hidden>
+      <div class="heading"><div><p class="eyebrow">INFERENCE TEST</p><h1>Playground</h1><p class="muted">Send a single request directly to a model. No agents or conversation history.</p></div></div>
+      <form id="test-form" class="panel">
+        <label>Model<select id="test-model" required><option value="">Connect to list models</option></select></label>
+        <label>Task<select id="test-task"></select></label>
+        <label id="text-label">Input<textarea id="test-input" rows="5" placeholder="Enter a prompt or speech text"></textarea></label>
+        <label id="file-label" hidden>Input file<input id="test-file" type="file"></label>
+        <label id="voice-label" hidden>Voice preset<select id="test-voice"><option value="">Default voice</option></select></label>
+        <button class="primary" id="run-test" type="submit">Run inference</button>
+      </form>
+      <article class="panel result"><h2>Response</h2><pre id="test-output">No request yet.</pre><audio id="test-audio" controls hidden></audio></article>
+    </section>
+    <section id="access" hidden>
+      <div class="heading"><div><p class="eyebrow">CONNECTION</p><h1>API &amp; Access</h1><p class="muted">Separate keys for inference and catalog administration.</p></div></div>
+      <form id="access-form" class="panel">
+        <label>Management API key<input type="password" id="management-key" autocomplete="off" spellcheck="false"></label>
+        <label>Inference API key (optional for management)<input type="password" id="inference-key" autocomplete="off" spellcheck="false"></label>
+        <div class="actions"><button class="primary" type="submit">Connect</button><button type="button" id="disconnect" class="secondary">Disconnect</button></div>
+        <p class="muted">Keys stay in this page's memory only. Reloading clears them. The upstream admin key is not used.</p>
+      </form>
+      <article class="panel"><h2>External clients</h2><p>OpenAI-compatible base URL</p><code>http://127.0.0.1:8080/v1</code><p>Use <code>Authorization: Bearer &lt;inference key&gt;</code> for model requests. In PowerShell from the project root:</p><pre>. .\scripts\use-env.ps1
+. .\scripts\use-management-env.ps1</pre><p>To copy a key locally without displaying it:</p><pre>$env:MODELDOCK_MANAGEMENT_KEY | Set-Clipboard
+$env:MODELDOCK_API_KEY | Set-Clipboard</pre><p class="muted">Paste into the corresponding field. Clear the clipboard after use.</p></article>
+    </section>
+  </div>
+</main>
+<dialog id="add-dialog">
+  <form id="add-form">
+    <div class="section-head"><h2>Register model</h2><button type="button" class="secondary" id="close-add" aria-label="Close">Close</button></div>
+    <p class="muted">Register an existing local checkpoint. Paths are relative to the models directory.</p>
+    <label>Model ID<input name="name" required maxlength="80" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,79}" placeholder="my-model"></label>
+    <label>Backend<select name="backend" id="backend"><option value="llama.cpp">llama.cpp — language / vision</option><option value="omnivoice-cpp">OmniVoice.cpp — speech synthesis</option><option value="whisper">whisper.cpp — transcription</option></select></label>
+    <label>Checkpoint<input name="model" required placeholder="llm/my-model.gguf"></label>
+    <label id="draft-label">MTP draft checkpoint (optional)<input name="draft_model" placeholder="llm/draft.gguf"></label>
+    <label id="vision-label">Vision projector (optional)<input name="mmproj" placeholder="vlm/mmproj.gguf"></label>
+    <label id="tokenizer-label" hidden>Tokenizer filename<input name="tokenizer" placeholder="omnivoice-tokenizer.gguf"></label>
+    <p id="add-error" role="alert" class="error"></p>
+    <button class="primary" type="submit">Register model</button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,11 @@
+name: omnivoice
+backend: omnivoice-cpp
+known_usecases: [tts]
+parameters:
+  model: tts/omnivoice-base-Q8_0.gguf
+tts:
+  voice_cloning: true
+options:
+  - tokenizer:omnivoice-tokenizer-Q8_0.gguf
+  - use_fa:true
+

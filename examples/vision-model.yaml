@@ -1,0 +1,8 @@
+# Copy this file and edit paths to a matching model/projector pair before registering.
+name: local-vlm
+backend: llama.cpp
+known_usecases: [chat, vision]
+known_input_modalities: [text, image]
+parameters:
+  model: vlm/model.gguf
+mmproj: vlm/mmproj.gguf

@@ -1,0 +1,12 @@
+version: 1
+default: null
+voices: []
+# Add an authorized 16-bit PCM WAV under models/voices:
+# - id: female_01
+#   name: 여성1
+#   aliases: [female1]
+#   reference: female_01.wav
+#   transcript: <exact words spoken in reference audio>
+#   language: ko
+#   gender: female
+

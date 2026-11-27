@@ -1,0 +1,7 @@
+name: qwen3.8
+backend: llama.cpp
+known_usecases: [chat]
+parameters:
+  model: llm/qwen3.8/Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-IQ3_M.gguf
+draft_model: llm/qwen3.8/mtp-Qwen3.8-27B-Q4_0.gguf
+

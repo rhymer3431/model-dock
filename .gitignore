@@ -1,0 +1,11 @@
+/models/
+/runtime/
+/.env
+*.gguf
+*.wav
+*.mp3
+*.log
+__pycache__/
+.pytest_cache/
+*.egg-info/
+

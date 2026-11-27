@@ -1,0 +1,6 @@
+# Requires models/stt/whisper.cpp/whisper-cli.exe and a compatible model.
+name: whisper-small
+backend: whisper
+known_usecases: [transcript]
+parameters:
+  model: stt/ggml-small-q5_1.bin

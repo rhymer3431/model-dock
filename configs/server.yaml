@@ -1,0 +1,6 @@
+mode: single
+idle_timeout: 10m
+dynamic_threshold: 0.90
+queue_limit: 8
+queue_timeout_seconds: 180
+

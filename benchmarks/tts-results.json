@@ -1,0 +1,305 @@
+{
+  "date_kst": "2026-11-27",
+  "verified_host_os": "Windows 11, build 26200",
+  "results": {
+    "cpp": {
+      "runtime": "Windows-11-10.0.26200-SP0",
+      "engine": "cpp",
+      "identification": {
+        "version": "a650381 (2026-11-17)",
+        "device": "CUDA0",
+        "precision": "Q8_0 model + Q8_0 codec",
+        "attention": "Flash Attention",
+        "cuda_graphs": true,
+        "reference_frames": 116,
+        "target_frames": 150
+      },
+      "nvidia_gpu": "NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB",
+      "reference_sha256": "cd6dc208358549eb1ac9a44cb1c3279a528473d4b00607137137a6e799e8cda1",
+      "reference_text": "오늘 아침에는 따뜻한 차를 마시고 천천히 산책을 했습니다.",
+      "text": "해가 저물 무렵, 우리는 강가에 앉아 조용히 흐르는 물소리를 들었습니다.",
+      "language": "ko",
+      "steps": 32,
+      "seed": 42,
+      "target_seconds": 6.0,
+      "source_commit": "a650381a67905fd6ad08b323ed026b042a07b623",
+      "load_seconds": 2.303798299981281,
+      "encode_reference_seconds": 0.27550799993332475,
+      "warmup": [
+        {
+          "seconds": 1.0170796000165865,
+          "audio_seconds": 5.78,
+          "rtf": 0.17596532872259282
+        },
+        {
+          "seconds": 0.9634045000420883,
+          "audio_seconds": 5.78,
+          "rtf": 0.16667897924603603
+        },
+        {
+          "seconds": 0.9393529000226408,
+          "audio_seconds": 5.78,
+          "rtf": 0.1625178027720832
+        }
+      ],
+      "samples": [
+        {
+          "seconds": 0.9764300999231637,
+          "audio_seconds": 5.78,
+          "rtf": 0.16893254323930165
+        },
+        {
+          "seconds": 0.9725034999428317,
+          "audio_seconds": 5.78,
+          "rtf": 0.1682532006821508
+        },
+        {
+          "seconds": 0.943763600080274,
+          "audio_seconds": 5.78,
+          "rtf": 0.16328089966786746
+        },
+        {
+          "seconds": 0.9343176999827847,
+          "audio_seconds": 5.78,
+          "rtf": 0.16164666089667554
+        },
+        {
+          "seconds": 0.9657569999108091,
+          "audio_seconds": 5.78,
+          "rtf": 0.1670859861437386
+        },
+        {
+          "seconds": 0.971760299988091,
+          "audio_seconds": 5.78,
+          "rtf": 0.16812461937510223
+        },
+        {
+          "seconds": 0.9539646999910474,
+          "audio_seconds": 5.78,
+          "rtf": 0.16504579584620196
+        },
+        {
+          "seconds": 0.956696099950932,
+          "audio_seconds": 5.78,
+          "rtf": 0.1655183563928948
+        },
+        {
+          "seconds": 0.9441813000012189,
+          "audio_seconds": 5.78,
+          "rtf": 0.16335316609017628
+        },
+        {
+          "seconds": 0.9831027999753132,
+          "audio_seconds": 5.78,
+          "rtf": 0.1700869896151061
+        }
+      ],
+      "p50_seconds": 0.9612265499308705,
+      "p95_nearest_rank_seconds": 0.9831027999753132,
+      "median_rtf": 0.1663021712683167,
+      "vram": {
+        "baseline": {
+          "samples": 32,
+          "process_dedicated_peak_mib": 0.0,
+          "device_peak_mib": 3958.9921875,
+          "device_median_mib": 3958.9921875
+        },
+        "load": {
+          "samples": 56,
+          "process_dedicated_peak_mib": 1113.51953125,
+          "device_peak_mib": 5072.08984375,
+          "device_median_mib": 4774.08984375
+        },
+        "resident": {
+          "samples": 13,
+          "process_dedicated_peak_mib": 1113.51953125,
+          "device_peak_mib": 5072.08984375,
+          "device_median_mib": 5072.08984375
+        },
+        "reference": {
+          "samples": 22,
+          "process_dedicated_peak_mib": 1317.53125,
+          "device_peak_mib": 5276.08984375,
+          "device_median_mib": 5276.08984375
+        },
+        "first_synthesis": {
+          "samples": 33,
+          "process_dedicated_peak_mib": 1349.53125,
+          "device_peak_mib": 5308.08984375,
+          "device_median_mib": 5308.08984375
+        },
+        "warmup": {
+          "samples": 61,
+          "process_dedicated_peak_mib": 1355.53125,
+          "device_peak_mib": 5314.08984375,
+          "device_median_mib": 5312.08984375
+        },
+        "warm_synthesis": {
+          "samples": 310,
+          "process_dedicated_peak_mib": 1369.53125,
+          "device_peak_mib": 5330.33984375,
+          "device_median_mib": 5328.33984375
+        },
+        "post_synthesis": {
+          "samples": 13,
+          "process_dedicated_peak_mib": 1337.53125,
+          "device_peak_mib": 5296.58984375,
+          "device_median_mib": 5296.58984375
+        }
+      }
+    },
+    "pytorch": {
+      "runtime": "Windows-10-10.0.26200-SP0",
+      "engine": "pytorch",
+      "identification": {
+        "version": "2.11.0+cu128",
+        "transformers": "5.3.0",
+        "device": "cuda:0",
+        "attention": "sdpa",
+        "model_revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+        "target_frames": 150,
+        "backbone_dtype": "torch.float16",
+        "codec_dtype": "torch.float32",
+        "cuda": "12.8",
+        "reference_frames": 116
+      },
+      "nvidia_gpu": "NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB",
+      "reference_sha256": "cd6dc208358549eb1ac9a44cb1c3279a528473d4b00607137137a6e799e8cda1",
+      "reference_text": "오늘 아침에는 따뜻한 차를 마시고 천천히 산책을 했습니다.",
+      "text": "해가 저물 무렵, 우리는 강가에 앉아 조용히 흐르는 물소리를 들었습니다.",
+      "language": "ko",
+      "steps": 32,
+      "seed": 42,
+      "target_seconds": 6.0,
+      "source_commit": "4d5ed0f0621507e8aebd4560bde316549e85c553",
+      "load_seconds": 2.7054477999918163,
+      "encode_reference_seconds": 0.3951923999702558,
+      "warmup": [
+        {
+          "seconds": 1.50127380003687,
+          "audio_seconds": 5.89,
+          "rtf": 0.25488519525243974
+        },
+        {
+          "seconds": 1.2744936000090092,
+          "audio_seconds": 5.89,
+          "rtf": 0.21638261460254826
+        },
+        {
+          "seconds": 1.2458829999668524,
+          "audio_seconds": 5.89,
+          "rtf": 0.21152512732883744
+        }
+      ],
+      "samples": [
+        {
+          "seconds": 1.2659562999615446,
+          "audio_seconds": 5.89,
+          "rtf": 0.2149331578882079
+        },
+        {
+          "seconds": 1.2575963999843225,
+          "audio_seconds": 5.89,
+          "rtf": 0.21351382003129415
+        },
+        {
+          "seconds": 1.251529200002551,
+          "audio_seconds": 5.89,
+          "rtf": 0.21248373514474553
+        },
+        {
+          "seconds": 1.2667933000484481,
+          "audio_seconds": 5.89,
+          "rtf": 0.21507526316612025
+        },
+        {
+          "seconds": 1.3025040000211447,
+          "audio_seconds": 5.89,
+          "rtf": 0.22113820034314852
+        },
+        {
+          "seconds": 1.2715409999946132,
+          "audio_seconds": 5.89,
+          "rtf": 0.2158813242775235
+        },
+        {
+          "seconds": 1.2660263000288978,
+          "audio_seconds": 5.89,
+          "rtf": 0.214945042449728
+        },
+        {
+          "seconds": 1.2868799000279978,
+          "audio_seconds": 5.89,
+          "rtf": 0.21848555178743598
+        },
+        {
+          "seconds": 1.3654645000351593,
+          "audio_seconds": 5.89,
+          "rtf": 0.23182758914009496
+        },
+        {
+          "seconds": 1.3053840999491513,
+          "audio_seconds": 5.89,
+          "rtf": 0.22162718165520395
+        }
+      ],
+      "p50_seconds": 1.2691671500215307,
+      "p95_nearest_rank_seconds": 1.3654645000351593,
+      "median_rtf": 0.21547829372182187,
+      "vram": {
+        "baseline": {
+          "samples": 32,
+          "process_dedicated_peak_mib": 0.2578125,
+          "device_peak_mib": 3959.4921875,
+          "device_median_mib": 3959.4921875
+        },
+        "load": {
+          "samples": 36,
+          "process_dedicated_peak_mib": 2153.52734375,
+          "device_peak_mib": 6112.46484375,
+          "device_median_mib": 5324.58984375
+        },
+        "resident": {
+          "samples": 13,
+          "process_dedicated_peak_mib": 2155.52734375,
+          "device_peak_mib": 6114.46484375,
+          "device_median_mib": 6114.46484375
+        },
+        "reference": {
+          "samples": 26,
+          "process_dedicated_peak_mib": 2499.54296875,
+          "device_peak_mib": 6458.46484375,
+          "device_median_mib": 6458.46484375
+        },
+        "first_synthesis": {
+          "samples": 48,
+          "process_dedicated_peak_mib": 2501.54296875,
+          "device_peak_mib": 6460.46484375,
+          "device_median_mib": 6458.46484375
+        },
+        "warmup": {
+          "samples": 82,
+          "process_dedicated_peak_mib": 2501.54296875,
+          "device_peak_mib": 6460.46484375,
+          "device_median_mib": 6460.46484375
+        },
+        "warm_synthesis": {
+          "samples": 414,
+          "process_dedicated_peak_mib": 2501.54296875,
+          "device_peak_mib": 6460.46484375,
+          "device_median_mib": 6460.46484375
+        },
+        "post_synthesis": {
+          "samples": 14,
+          "process_dedicated_peak_mib": 2501.54296875,
+          "device_peak_mib": 6460.46484375,
+          "device_median_mib": 6460.46484375
+        }
+      },
+      "torch_allocator": {
+        "peak_allocated_mib": 2110.9951171875,
+        "peak_reserved_mib": 2246.0
+      }
+    }
+  }
+}
